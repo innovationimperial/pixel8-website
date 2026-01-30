@@ -1,27 +1,42 @@
+"use client";
+
+import { useRef } from "react";
 import CanvasViewer from "@/components/CanvasViewer";
 import Overlay from "@/components/Overlay";
+import About from "@/components/sections/About";
+import FeatureSlide from "@/components/sections/FeatureSlide";
+import Testimonials from "@/components/sections/Testimonials";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
-    return (
-        <main className="relative min-h-screen bg-background">
-            {/* The Stick Canvas Layer */}
-            <CanvasViewer />
-            <Overlay />
+    const heroRef = useRef<HTMLDivElement>(null);
 
-            {/* The Scroll Spacer Layer */}
+    return (
+        <main className="bg-black/95 min-h-screen">
             {/* 
-         Height Strategy:
-         We have ~5-6 sections. 
-         Let's allocate roughly 100vh per transition/beat.
-         Total height: 600vh - 800vh seems appropriate for the pacing.
-         Let's start with 800vh to give plenty of room for "weighty" scrolling.
-      */}
-            <div className="relative z-10 h-[800vh]">
-                {/* We will add the Overlay text sections here later */}
-                <div className="sticky top-0 h-screen flex items-center justify-center pointer-events-none">
-                    {/* Placeholder Overlay to verify scroll works */}
-                    {/* <h1 className="text-white text-9xl font-bold mix-blend-overlay">SCROLL</h1> */}
+                HERO SEQUENCE 
+                The Ref acts as the scroll track. 
+                Height determines animation duration.
+            */}
+            <div ref={heroRef} className="relative h-[400vh] z-10">
+                <div className="sticky top-0 h-screen overflow-hidden">
+                    {/* The Canvas listens to heroRef scroll progress */}
+                    <CanvasViewer containerRef={heroRef} />
+                    <Overlay containerRef={heroRef} />
                 </div>
+            </div>
+
+            {/* STATIC CONTENT FLOW */}
+            <div className="relative z-20 bg-black">
+                <About />
+
+                {/* Features Section Wrapper */}
+                <section className="py-24 space-y-32">
+                    <FeatureSlide />
+                </section>
+
+                <Testimonials />
+                <Contact />
             </div>
         </main>
     );

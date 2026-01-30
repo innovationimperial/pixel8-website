@@ -1,17 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useScroll, useMotionValueEvent, useSpring } from "framer-motion";
+import { useScroll, useMotionValueEvent, useSpring, useTransform } from "framer-motion";
 
 const FRAME_COUNT = 192;
 
-export default function CanvasViewer() {
+interface CanvasViewerProps {
+    containerRef: React.RefObject<HTMLElement>;
+}
+
+export default function CanvasViewer({ containerRef }: CanvasViewerProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [images, setImages] = useState<HTMLImageElement[]>([]);
     const [isLoaded, setIsLoaded] = useState(false);
     const [loadingProgress, setLoadingProgress] = useState(0);
 
-    const { scrollYProgress } = useScroll();
+    // Track scroll of the specifically passed container (The Hero Section)
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"]
+    });
 
     // Smooth the scroll progress to give the "heavy" feel requested
     const smoothProgress = useSpring(scrollYProgress, {
@@ -128,14 +136,14 @@ export default function CanvasViewer() {
     }, [isLoaded]);
 
     return (
-        <div className="fixed inset-0 z-0 bg-background">
+        <div className="fixed inset-0 z-0 bg-background pointer-events-none">
             <canvas ref={canvasRef} className="block w-full h-full" />
 
             {/* Loading Screen */}
             <div
                 className={`absolute inset-0 z-50 flex flex-col items-center justify-center bg-background transition-opacity duration-1000 ${isLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
             >
-                <div className="text-4xl font-bold tracking-tighter mb-4">PIXEL8.</div>
+                <div className="text-4xl font-bold tracking-tighter mb-4 text-white">PIXEL8.</div>
                 <div className="w-64 h-1 bg-white/10 rounded-full overflow-hidden">
                     <div
                         className="h-full bg-white transition-all duration-100 ease-out"

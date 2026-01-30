@@ -1,56 +1,42 @@
-import { motion, MotionValue } from "framer-motion";
+"use client";
+
+import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
-interface ContactProps {
-    opacity: MotionValue<number>;
-    y: MotionValue<number>;
-}
-
-export default function Contact({ opacity, y }: ContactProps) {
+export default function Contact() {
     return (
-        <motion.div
-            style={{ opacity, y }}
-            className="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-50"
-        >
-            <div className="w-full max-w-md mx-auto px-6 py-12 bg-black/60 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl">
-                <h2 className="text-4xl font-bold tracking-tighter text-white mb-2 text-center">
-                    JOIN THE LIST.
-                </h2>
-                <p className="text-white/60 text-center mb-8 text-sm">
-                    Be the first to know when the new batch drops.
+        <section className="py-32 px-6 bg-black text-white relative border-t border-white/5 overflow-hidden">
+            {/* Background glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 blur-[100px] rounded-full pointer-events-none" />
+
+            <div className="max-w-xl mx-auto text-center relative z-10">
+                <motion.h2
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8 }}
+                    className="text-6xl md:text-9xl font-bold tracking-tighter mb-8 leading-none"
+                >
+                    OWN THE<br />SOUND.
+                </motion.h2>
+
+                <p className="text-lg text-white/60 mb-12">
+                    Limited run. First come, first served.
                 </p>
 
-                <form className="flex flex-col gap-4">
-                    <div>
-                        <label htmlFor="name" className="sr-only">Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            placeholder="NAME"
-                            className="w-full bg-white/5 border border-white/20 text-white placeholder:text-white/30 px-4 py-3 focus:outline-none focus:border-white/50 transition-colors rounded-none"
-                        />
-                    </div>
-                    <div>
-                        <label htmlFor="email" className="sr-only">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="EMAIL"
-                            className="w-full bg-white/5 border border-white/20 text-white placeholder:text-white/30 px-4 py-3 focus:outline-none focus:border-white/50 transition-colors rounded-none"
-                        />
-                    </div>
-                    <button
-                        type="button"
-                        className="mt-2 w-full bg-white text-black font-bold uppercase tracking-widest py-4 hover:scale-[1.02] transition-transform active:scale-95 flex items-center justify-center gap-2"
-                    >
-                        Secure Priority <ChevronRight className="w-4 h-4" />
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="flex flex-col gap-4"
+                >
+                    <button className="w-full py-5 bg-white text-black font-bold uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 text-sm md:text-base">
+                        Build Your Pixel8 <ChevronRight className="w-4 h-4" />
                     </button>
-                </form>
-
-                <p className="mt-6 text-xs text-white/30 text-center">
-                    Limited release. First come, first served.
-                </p>
+                    <button className="w-full py-5 border border-white/20 text-white font-medium uppercase tracking-[0.2em] hover:bg-white/5 transition-colors text-sm md:text-base">
+                        View Specs
+                    </button>
+                </motion.div>
             </div>
-        </motion.div>
+        </section>
     );
 }
